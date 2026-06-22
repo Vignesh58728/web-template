@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You ✦</title>
+    <meta name="description" content="A magical, interactive romantic birthday journey crafted with love. Unlock to reveal the surprise.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fullscreen Slideshow Background -->
+    <div class="fullscreen-bg-slideshow" id="slider-wrapper">
+        <div class="slide active"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+    </div>
+    <div class="fullscreen-bg-overlay"></div>
+
+    <!-- Fullscreen Canvas for Surprise Hearts -->
+    <canvas id="surprise-heart-canvas"></canvas>
+
+    <!-- Background Glow Effects -->
+    <div class="glow-orb orb-1" id="bg-orb-1"></div>
+    <div class="glow-orb orb-2" id="bg-orb-2"></div>
+    <div class="glow-orb orb-3" id="bg-orb-3"></div>
+
+    <main id="app-container">
+        
+        <!-- Screen 1: Landing (Red theme, Polaroid + Keypad) -->
+        <section id="screen-landing" class="screen active">
+            <canvas id="landing-particle-canvas"></canvas>
+            <div class="landing-grid-container">
+                <!-- Left Column: Polaroid Frame -->
+                <div class="polaroid-column">
+                    <div class="polaroid-card">
+                        <!-- Red Bow Ribbon decoration on top-left -->
+                        <div class="polaroid-bow">
+                            <svg viewBox="0 0 100 100" class="svg-bow" aria-hidden="true">
+                                <!-- Loops of the bow -->
+                                <path d="M 50 40 Q 25 15, 30 40 Q 35 65, 50 50 Q 65 65, 70 40 Q 75 15, 50 40 Z" fill="#d32f2f" />
+                                <circle cx="50" cy="45" r="7" fill="#b71c1c" />
+                                <!-- Tails of the ribbon -->
+                                <path d="M 45 48 C 35 60, 30 75, 20 85 C 25 80, 35 75, 45 52 Z" fill="#b71c1c" />
+                                <path d="M 55 48 C 65 60, 70 75, 80 85 C 75 80, 65 75, 55 52 Z" fill="#b71c1c" />
+                            </svg>
+                        </div>
+                        <div class="polaroid-image-wrapper">
+                            <img src="photo1.png" alt="Happy Birthday Bubo" class="polaroid-img">
+                        </div>
+                        <div class="polaroid-caption">
+                            <p class="polaroid-text-1">Happy Birthday!</p>
+                            <p class="polaroid-text-2">Bubo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Passcode Keypad -->
+                <div class="keypad-column">
+                    <div class="keypad-header">
+                        <div class="lock-icon-keypad">🔒</div>
+                        <h2 class="keypad-instruction">ENTER A PASSCODE</h2>
+                    </div>
+
+                    <!-- 6 PIN indicator slots -->
+                    <div class="pin-dots-container" id="pin-indicator">
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                    </div>
+
+                    <!-- Keypad grid -->
+                    <div class="numeric-keypad" id="numerical-keypad">
+                        <button type="button" class="keypad-btn" data-val="1">1</button>
+                        <button type="button" class="keypad-btn" data-val="2">2</button>
+                        <button type="button" class="keypad-btn" data-val="3">3</button>
+                        <button type="button" class="keypad-btn" data-val="4">4</button>
+                        <button type="button" class="keypad-btn" data-val="5">5</button>
+                        <button type="button" class="keypad-btn" data-val="6">6</button>
+                        <button type="button" class="keypad-btn" data-val="7">7</button>
+                        <button type="button" class="keypad-btn" data-val="8">8</button>
+                        <button type="button" class="keypad-btn" data-val="9">9</button>
+                        <button type="button" class="keypad-btn" data-val=".">•</button>
+                        <button type="button" class="keypad-btn" data-val="0">0</button>
+                        <button type="button" class="keypad-btn backspace-btn" data-val="back" aria-label="Backspace">⌫</button>
+                    </div>
+
+                    <p id="password-error" class="error-msg hidden">Incorrect passcode, my love. Try again! 🤫</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Date Reveal (Centered Clock, Date & Day) -->
+        <section id="screen-date-reveal" class="screen">
+            <div class="reveal-clock-container">
+                <div id="reveal-clock-time" class="clock-time">--:--:-- --</div>
+                <div id="reveal-clock-date" class="clock-date">June 18, 2026</div>
+                <div id="reveal-clock-day" class="clock-day">Thursday</div>
+                <p class="reveal-sub-message">A very special day in my calendar... ✦</p>
+            </div>
+        </section>
+
+
+
+        <!-- Screen 3: Loading Screen (Custom Cake Layout) -->
+        <section id="screen-loading" class="screen">
+            <!-- Background floating ASCII items -->
+            <div class="floating-items-bg">
+                <div class="floating-ascii item-1">(⌐■_■)</div>
+                <div class="floating-ascii item-2">(▀̿Ĺ̯▀̿ ̿)</div>
+                <div class="floating-symbol item-3">🍓</div>
+                <div class="floating-symbol item-4">🌸</div>
+                <div class="floating-symbol item-5">🎀</div>
+                <div class="floating-symbol item-6">⭐</div>
+                <div class="floating-ascii item-7">(⌐■_■)</div>
+                <div class="floating-ascii item-8">(▀̿Ĺ̯▀̿ ̿)</div>
+            </div>
+
+            <div class="loading-custom-container">
+                <h2 class="loading-heading-text">Hey gurl! 🍓</h2>
+                
+                <div class="loading-cake-graphic">
+                    <svg viewBox="0 0 100 100" width="80" height="80" aria-hidden="true">
+                        <!-- Candles -->
+                        <rect x="42" y="10" width="3" height="15" fill="#4fc3f7" rx="0.5" />
+                        <rect x="49" y="8" width="3" height="15" fill="#ffb74d" rx="0.5" />
+                        <rect x="56" y="10" width="3" height="15" fill="#81c784" rx="0.5" />
+                        <!-- flames -->
+                        <path d="M 43.5 10 Q 42 5, 43.5 2 Q 45 5, 43.5 10 Z" fill="#ff8f00" />
+                        <path d="M 50.5 8 Q 49 3, 50.5 0 Q 52 3, 50.5 8 Z" fill="#ff8f00" />
+                        <path d="M 57.5 10 Q 56 5, 57.5 2 Q 59 5, 57.5 10 Z" fill="#ff8f00" />
+                        <!-- Cake Body -->
+                        <rect x="30" y="25" width="40" height="12" fill="#d7ccc8" rx="2" />
+                        <rect x="25" y="37" width="50" height="28" fill="#a1887f" rx="3" />
+                        <!-- Frosting -->
+                        <path d="M 25 37 C 30 42, 35 34, 40 37 C 45 42, 50 34, 55 37 C 60 42, 65 34, 70 37 C 75 42, 75 37, 75 37 L 75 43 L 25 43 Z" fill="#ffffff" />
+                        <rect x="25" y="48" width="50" height="4" fill="#d7ccc8" />
+                    </svg>
+                </div>
+                
+                <h3 class="loading-subtitle-text">Loading your birthday surprise...</h3>
+                
+                <div class="custom-progress-bar-container">
+                    <div id="progress-bar-fill" class="custom-progress-bar-fill"></div>
+                </div>
+                
+                <!-- Hidden compatibility tag for script.js text updating -->
+                <p id="progress-status" class="hidden"></p>
+            </div>
+        </section>
+
+
+        <!-- Screen 5 & 6: Celebration & Surprise Screen (Centered Layout with Slideshow Background) -->
+        <section id="screen-surprise" class="screen">
+
+            <!-- Floating Music Toggle Circle -->
+            <button id="music-toggle-btn" class="music-toggle-circle" aria-label="Toggle Music">
+                <span id="music-btn-icon">▶</span>
+            </button>
+            
+            <!-- Centered Surprise Content -->
+            <div class="surprise-centered-content">
+                <p class="surprise-date">01 - 01 - 01</p>
+                <h1 class="surprise-title">Happy Birthday Baby!</h1>
+                <p class="surprise-sub-1">I hope this little gift will make you happy ✨</p>
+                <p class="surprise-sub-2">This gift is like our love - thoughtful, unique, and meant just for you.</p>
+                
+                <!-- Pill button centered -->
+                <button id="open-letter-btn" class="surprise-btn-pill">
+                    <span>✉ READ YOUR LETTER</span>
+                </button>
+            </div>
+
+            <!-- Hidden compatibility elements to prevent script.js crashes -->
+            <div class="hidden">
+                <button id="slider-prev" aria-label="Previous Slide"></button>
+                <button id="slider-next" aria-label="Next Slide"></button>
+                <div id="slider-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+                <canvas id="visualizer-canvas"></canvas>
+                <span id="birthday-wishes-text"></span>
+                <span id="music-btn-text"></span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Screen 7: Love Letter Modal -->
+    <div id="love-letter-modal" class="modal-overlay hidden">
+        <div class="modal-glass">
+            <button id="close-modal-btn" class="close-btn" aria-label="Close Letter">&times;</button>
+            
+            <div class="envelope-container" id="envelope-wrapper">
+                <!-- Envelope Back Flap -->
+                <div class="envelope">
+                    <div class="envelope-flap" id="envelope-flap-part"></div>
+                    <div class="envelope-body"></div>
+                    
+                    <!-- Paper pulled out -->
+                    <div class="letter-paper" id="letter-paper-sheet">
+                        <div class="letter-scroll-area">
+                            <h3 class="letter-header">My Dearest... ❤️</h3>
+                            <p id="typewriter-text" class="letter-content"></p>
+                            <p class="letter-signature">Forever Yours,<br><span class="signature-name">Your Love</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tap to Open Envelope Prompt -->
+            <div id="envelope-prompt" class="envelope-prompt-text">Tap the envelope to open...</div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
